@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090817">
+  <title>A little surprise for Sweety ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; background: #090817; color: #fff; font-family: system-ui, sans-serif; }
+    body { overflow: hidden; }
+    #intro { position: fixed; inset: 0; display: grid; place-items: center; background: #090817; }
+    video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #090817; }
+    #welcome { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; background: linear-gradient(180deg, rgba(9,8,23,.25), rgba(9,8,23,.85)); }
+    h1 { font-size: clamp(1.4rem, 6vw, 2.6rem); margin: 0; font-weight: 600; }
+    p { margin: 0; color: #e6ddff; }
+    button { border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 13px 24px; color: white; background: #7553d8; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    #skip { position: absolute; right: 16px; top: 16px; z-index: 2; padding: 9px 16px; background: rgba(0,0,0,.55); }
+    #welcome.hidden { display: none; }
+    #skip.hidden { display: none; }
+    #error { display: none; padding: 20px; text-align: center; position: absolute; inset: 0; place-items: center; background: #090817; }
+  </style>
+</head>
+<body>
+  <main id="intro">
+    <video id="birthdayVideo" playsinline preload="auto" controls>
+      <source src="For-Sweety-web.mp4" type="video/mp4">
+      Your browser does not support this video.
+    </video>
+    <div id="welcome">
+      <h1>A little surprise awaits… ✨</h1>
+      <p>Put on your sound and begin.</p>
+      <button id="playButton">Play the surprise ❤️</button>
+    </div>
+    <button id="skip" class="hidden">Skip video →</button>
+    <div id="error">The video couldn't load. Please check that <b>For-Sweety-web.mp4</b> is uploaded in the same repository folder.</div>
+  </main>
+  <script>
+    const video = document.getElementById('birthdayVideo');
+    const welcome = document.getElementById('welcome');
+    const skip = document.getElementById('skip');
+    const error = document.getElementById('error');
+    function enterWebsite() { window.location.href = 'sister_birthday_surprise.html'; }
+    document.getElementById('playButton').addEventListener('click', async () => {
+      welcome.classList.add('hidden');
+      skip.classList.remove('hidden');
+      try { await video.play(); }
+      catch (e) { welcome.classList.remove('hidden'); skip.classList.add('hidden'); }
+    });
+    skip.addEventListener('click', enterWebsite);
+    video.addEventListener('ended', enterWebsite);
+    video.addEventListener('error', () => { error.style.display = 'grid'; welcome.classList.add('hidden'); });
+  </script>
+</body>
+</html>
